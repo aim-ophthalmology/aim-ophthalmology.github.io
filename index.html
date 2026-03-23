@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIM for Ophthalmology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2332;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #38bdf8;
+      --accent-warm: #818cf8;
+      --accent-green: #34d399;
+      --border: #1e293b;
+      --border-light: #334155;
+      --gradient-start: #0ea5e9;
+      --gradient-end: #8b5cf6;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      backdrop-filter: blur(20px);
+      background: rgba(10, 14, 23, 0.85);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    nav .logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    nav .logo span { color: var(--accent); }
+    nav .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    nav .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav .nav-links a:hover { color: var(--text); }
+
+    /* ── SECTION LAYOUT ── */
+    section { padding: 6rem 2rem; max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.25rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 8rem 2rem 6rem;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -10%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.5rem, 5vw, 3.75rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      max-width: 700px;
+    }
+    .hero h1 .gradient-text {
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 620px;
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+      color: #fff;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border-light);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    /* ── RESEARCH SECTION ── */
+    .research-section { padding-bottom: 2rem; }
+
+    /* Category filter */
+    .category-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .category-tab {
+      padding: 0.5rem 1.1rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--border-light);
+      background: transparent;
+      color: var(--text-muted);
+      transition: all 0.25s;
+    }
+    .category-tab:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .category-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+    }
+
+    /* Paper cards */
+    .papers-grid { display: flex; flex-direction: column; gap: 1rem; }
+
+    .paper-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.5rem;
+      padding: 1.5rem;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+      text-decoration: none;
+      color: inherit;
+    }
+    .paper-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-light);
+      transform: translateY(-2px);
+    }
+    .paper-meta {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .paper-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent);
+    }
+    .paper-tag.oculomics { background: rgba(52, 211, 153, 0.1); color: var(--accent-green); }
+    .paper-tag.agent { background: rgba(129, 140, 248, 0.1); color: var(--accent-warm); }
+    .paper-tag.other { background: rgba(148, 163, 184, 0.08); color: var(--text-dim); }
+
+    .paper-venue {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+    .paper-title {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+    .paper-authors {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+    .paper-links {
+      display: flex;
+      gap: 0.5rem;
+      align-self: center;
+      flex-shrink: 0;
+    }
+    .paper-link {
+      display: inline-flex;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border-light);
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+    .paper-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ── TEAM ── */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .team-card {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+    .team-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-light);
+      transform: translateY(-2px);
+    }
+    .team-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(139,92,246,0.2));
+      color: var(--accent);
+      font-family: 'DM Serif Display', serif;
+    }
+    .team-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .team-name a {
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .team-name a:hover { color: var(--accent); }
+    .team-role {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+
+    /* ── ABOUT ── */
+    .about-content {
+      max-width: 750px;
+    }
+    .about-content p {
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+    .about-content a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .about-content a:hover { border-bottom-color: var(--accent); }
+
+    .affiliations {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .affiliation {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+    footer .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    footer .footer-links a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 0.8rem;
+      transition: color 0.2s;
+    }
+    footer .footer-links a:hover { color: var(--text); }
+    footer p {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards;
+    }
+    .fade-in:nth-child(1) { animation-delay: 0.05s; }
+    .fade-in:nth-child(2) { animation-delay: 0.12s; }
+    .fade-in:nth-child(3) { animation-delay: 0.19s; }
+    .fade-in:nth-child(4) { animation-delay: 0.26s; }
+    .fade-in:nth-child(5) { animation-delay: 0.33s; }
+
+    .hero > * {
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards;
+    }
+    .hero > :nth-child(1) { animation-delay: 0.1s; }
+    .hero > :nth-child(2) { animation-delay: 0.25s; }
+    .hero > :nth-child(3) { animation-delay: 0.4s; }
+    .hero > :nth-child(4) { animation-delay: 0.55s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0.75rem 1rem; }
+      nav .nav-links { gap: 1rem; }
+      nav .nav-links a { font-size: 0.8rem; }
+      .hero { padding: 7rem 1.25rem 4rem; }
+      section { padding: 4rem 1.25rem; }
+      .paper-card { grid-template-columns: 1fr; }
+      .paper-links { align-self: flex-start; }
+      .team-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; }
+    }
+
+    /* category visibility */
+    .paper-card[data-hidden="true"] { display: none; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav>
+  <a class="logo" href="#">AIM for <span>Ophthalmology</span></a>
+  <ul class="nav-links">
+    <li><a href="#research">Research</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<div class="hero">
+  <div class="section-label">AIM for Health Lab · Ophthalmology</div>
+  <h1>Seeing Health Through the <span class="gradient-text">Retina</span></h1>
+  <p>We develop intelligent systems that bridge AI and ophthalmic medicine, leveraging foundation models, oculomics, and multi-agent architectures to advance retinal image understanding for both ocular and systemic disease.</p>
+  <div class="hero-buttons">
+    <a class="btn btn-primary" href="#research">Explore Our Research</a>
+    <a class="btn btn-outline" href="#about">About Lab</a>
+  </div>
+</div>
+
+<!-- ═══════════ RESEARCH ═══════════ -->
+<section id="research" class="research-section">
+  <div class="section-label">Publications</div>
+  <h2>Research</h2>
+
+  <div class="category-tabs">
+    <button class="category-tab active" data-cat="all">All</button>
+    <button class="category-tab" data-cat="foundation">Foundation Models</button>
+    <button class="category-tab" data-cat="oculomics">Oculomics</button>
+    <button class="category-tab" data-cat="agent">Agent / System</button>
+    <button class="category-tab" data-cat="other">Other</button>
+  </div>
+
+  <div class="papers-grid" id="papers-grid">
+
+    <!-- ── Foundation Models ── -->
+    <div class="paper-card fade-in" data-cat="foundation">
+      <div>
+        <div class="paper-meta">
+          <span class="paper-tag">Foundation</span>
+          <span class="paper-venue">arXiv 2026</span>
+        </div>
+        <div class="paper-title">RetSAM: A General Model for Retinal Segmentation and Quantification</div>
+        <div class="paper-authors">Zhonghua Wang, Lie Ju, Sijia Li, Wei Feng, Sijin Zhou, Ming Hu, Jianhao Xiong, Xiaoying Tang, Yifan Peng, Mingquan Lin, Yaodong Ding, Yong Zeng, Wenbin Wei, Li Dong, Zongyuan Ge</div>
+      </div>
+      <div class="paper-links">
+        <a class="paper-link" href="https://arxiv.org/abs/2602.07012" target="_blank">PDF</a>
+      </div>
+    </div>
+
+    <div class="paper-card fade-in" data-cat="foundation">
+      <div>
+        <div class="paper-meta">
+          <span class="paper-tag">Foundation</span>
+          <span class="paper-venue">IEEE TMI 2024</span>
+        </div>
+        <div class="paper-title">Hierarchical Knowledge Guided Learning for Real-World Retinal Disease Recognition</div>
+        <div class="paper-authors">Lie Ju, Zhen Yu, Lin Wang, Xin Zhao, Xin Wang, Paul Bonnington, Zongyuan Ge</div>
+      </div>
+      <div class="paper-links">
+        <a class="paper-link" href="https://doi.org/10.1109/TMI.2023.3302473" target="_blank">Link</a>
+        <a class="paper-link" href="https://github.com/PyJulie/HKGL" target="_blank">Code</a>
+      </div>
+    </div>
+
+    <div class="paper-card fade-in" data-cat="foundation">
+      <div>
+        <div class="paper-meta">
+          <span class="paper-tag">Foundation</span>
+          <span class="paper-venue">MICCAI 2021</span>
+        </div>
+        <div class="paper-title">Relational Subsets Knowledge Distillation for Long-Tailed Retinal Diseases Recognition</div>
+        <div class="paper-authors">Lie Ju, Xin Wang, Lin Wang, Tongliang Liu, Xin Zhao, Tom Drummond, Dwarikanath Mahapatra, Zongyuan Ge</div>
+      </div>
+      <div class="paper-links">
+        <a class="paper-link" href="https://arxiv.org/abs/2104.11057" target="_blank">PDF</a>
+        <a class="paper-link" href="https://doi.org/10.1007/978-3-030-87237-3_1" target="_blank">Link</a>
+      </div>
+    </div>
+
+    <div class="paper-card fade-in" data-cat="foundation">
+      <div>
+        <div class="paper-meta">
+          <span class="paper-tag">Foundation</span>
+          <span class="paper-venue">MICCAI 2019</span>
+        </div>
+        <div class="paper-title">Retinal Abnormalities Recognition Using Regional Multitask Learning</div>
+        <div class="paper-authors">Xin Wang, Lie Ju, Xin Zhao, Zongyuan Ge</div>
+      </div>
+      <div class="paper-links">
+        <a class="paper-link" href="https://doi.org/10.1007/978-3-030-32239-7_4" target="_blank">Link</a>
+      </div>
+    </div>
+
+    <!-- ── Oculomics ── -->
+    <div class="paper-card fade-in" data-cat="oculomics">
+      <div>
+        <div class="paper-meta">
+          <span class="paper-tag oculomics">Oculomics</span>
+          <span class="paper-venue">Prog. Retin. Eye Res. 2025</span>
+        </div>
+        <div class="paper-title">Oculomics: Current Concepts and Evidence</div>
+        <div class="paper-authors">Zhuoting Zhu, Yueye Wang, Ziyi Qi, Wenyi Hu, Xiayin Zhang, Siegfried K. Wagner, ..., Zongyuan Ge, ..., Pearse A. Keane, ..., Tien Yin Wong</div>
+      </div>
+      <div class="paper-links">
+        <a class="paper-link" href="https://doi.org/10.1016/j.preteyeres.2025.101350" target="_blank">Link</a>
+      </div>
+    </div>
+
+    <div class="paper-card fade-in" data-cat="oculomics">
+      <div>
+        <div class="paper-meta">
+          <span class="paper-tag oculomics">Oculomics</span>
+          <span class="paper-venue">Journal of Big Data 2023</span>
+        </div>
+        <div class="paper-title">Retinal Photograph-Based Deep Learning System for Detection of Hyperthyroidism: A Multicenter, Diagnostic Study</div>
+        <div class="paper-authors">Li Dong*, Lie Ju*, Shiqi Hui*, Lihua Luo*, ..., Jost B. Jonas, Zongyuan Ge, Wenbin Wei, Dongmei Li</div>
+      </div>
+      <div class="paper-links">
+        <a class="paper-link" href="https://doi.org/10.1186/s40537-023-00777-6" target="_blank">Link</a>
+      </div>
+    </div>
+
+    <div class="paper-card fade-in" data-cat="oculomics">
+      <div>
+        <div class="paper-meta">
+          <span class="paper-tag oculomics">Oculomics</span>
+          <span class="paper-venue">Science Bulletin 2022</span>
+        </div>
+        <div class="paper-title">Deep Learning Algorithm Using Fundus Photographs for 10-Year Risk Assessment of Ischemic Cardiovascular Diseases in China</div>
+        <div class="paper-authors">Yanjun Ma, Jianhao Xiong, Yidan Zhu, Zongyuan Ge, Rong Hua, Meng Fu, Chenglong Li, et al.</div>
+      </div>
+      <div class="paper-links">
+        <a class="paper-link" href="https://doi.org/10.1016/j.scib.2021.08.016" target="_blank">Link</a>
+      </div>
+    </div>
+
+    <div class="paper-card fade-in" data-cat="oculomics">
+      <div>
+        <div class="paper-meta">
+          <span class="paper-tag oculomics">Oculomics</span>
+          <span class="paper-venue">Eye 2023</span>
+        </div>
+        <div class="paper-title">Artificial Intelligence to Distinguish Retinal Vein Occlusion Patients Using Color Fundus Photographs</div>
+        <div class="paper-authors">Xiang Ren*, Wei Feng*, Ting Wang, Bin Wang, Lie Ju, Yuzhong Chen, Lanqing He, ..., Zongyuan Ge, Ming Zhang</div>
+      </div>
+      <div class="paper-links">
+        <a class="paper-link" href="https://doi.org/10.1038/s41433-022-02239-4" target="_blank">Link</a>
+      </div>
+    </div>
+
+
+    <!-- ── Agent / System ── -->
+    <div class="paper-card fade-in" data-cat="agent">
+      <div>
+        <div class="paper-meta">
+          <span class="paper-tag agent">Agent</span>
+          <span class="paper-venue">Under Review 2026</span>
+        </div>
+        <div class="paper-title">OphAgent: A Multi-Agent Ophthalmology AI System Validated Across 311 Ophthalmologists From 86 Centers in 22 Countries</div>
+        <div class="paper-authors">Lie Ju et al.</div>
+      </div>
+      <div class="paper-links">
+        <span class="paper-link" style="border-color:var(--accent-warm);color:var(--accent-warm);">Coming Soon</span>
+      </div>
+    </div>
+
+    <div class="paper-card fade-in" data-cat="agent">
+      <div>
+        <div class="paper-meta">
+          <span class="paper-tag agent">System</span>
+          <span class="paper-venue">Lancet Digital Health 2021</span>
+        </div>
+        <div class="paper-title">Application of Comprehensive Artificial Intelligence Retinal Expert (CARE) System: A National Real-World Evidence Study</div>
+        <div class="paper-authors">Duoru Lin, Jianhao Xiong, Congxin Liu, Lanqin Zhao, Zhongwen Li, Shanshan Yu, Xiaohang Wu, et al.</div>
+      </div>
+      <div class="paper-links">
+        <a class="paper-link" href="https://doi.org/10.1016/S2589-7500(21)00086-8" target="_blank">Link</a>
+      </div>
+    </div>
+
+    <!-- ── Other ── -->
+    <div class="paper-card fade-in" data-cat="other">
+      <div>
+        <div class="paper-meta">
+          <span class="paper-tag other">Other</span>
+          <span class="paper-venue">IEEE JBHI 2021</span>
+        </div>
+        <div class="paper-title">Synergic Adversarial Label Learning for Grading Retinal Diseases via Knowledge Distillation and Multi-Task Learning</div>
+        <div class="paper-authors">Lie Ju, Xin Wang, Xin Zhao, Paul Bonnington, Tom Drummond, Zongyuan Ge</div>
+      </div>
+      <div class="paper-links">
+        <a class="paper-link" href="https://doi.org/10.1109/JBHI.2021.3052916" target="_blank">Link</a>
+      </div>
+    </div>
+
+    <div class="paper-card fade-in" data-cat="other">
+      <div>
+        <div class="paper-meta">
+          <span class="paper-tag other">Other</span>
+          <span class="paper-venue">AAAI 2022</span>
+        </div>
+        <div class="paper-title">Improving Medical Image Classification with Label Noise Using Dual-Uncertainty Estimation</div>
+        <div class="paper-authors">Lie Ju, Xin Wang, Lin Wang, Dwarikanath Mahapatra, Xin Zhao, Quan Zhou, Tom Drummond, Zongyuan Ge</div>
+      </div>
+      <div class="paper-links">
+        <a class="paper-link" href="https://doi.org/10.1609/aaai.v36i1.19988" target="_blank">Link</a>
+      </div>
+    </div>
+
+    <div class="paper-card fade-in" data-cat="other">
+      <div>
+        <div class="paper-meta">
+          <span class="paper-tag other">Other</span>
+          <span class="paper-venue">IOVS 2024</span>
+        </div>
+        <div class="paper-title">Explore Vision-Language Model with Hierarchical Information for Multiple Retinal Disease Recognition</div>
+        <div class="paper-authors">Lie Ju et al.</div>
+      </div>
+      <div class="paper-links">
+        <a class="paper-link" href="https://iovs.arvojournals.org/article.aspx?articleid=2794404" target="_blank">Link</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ TEAM ═══════════ -->
+<section id="team">
+  <div class="section-label">People</div>
+  <h2>Team</h2>
+
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar">ZG</div>
+      <div class="team-name"><a href="https://research.monash.edu/en/persons/zongyuan-ge/" target="_blank">Zongyuan Ge</a></div>
+      <div class="team-role">Group Leader</div>
+      <div class="team-role" style="font-size:0.7rem;margin-top:0.25rem;">Founding Director, AIM for Health Lab</div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-avatar">ZW</div>
+      <div class="team-name">Zhonghua Wang</div>
+      <div class="team-role">PhD Student</div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-avatar">SZ</div>
+      <div class="team-name">Sijin Zhou</div>
+      <div class="team-role">PhD Student</div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-avatar">SL</div>
+      <div class="team-name">Sijia Li</div>
+      <div class="team-role">PhD Student</div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-avatar">FT</div>
+      <div class="team-name">Feilong Tang</div>
+      <div class="team-role">PhD Student</div>
+    </div>
+  </div>
+
+  <h3 style="font-family:'DM Serif Display',serif;font-size:1.35rem;font-weight:400;color:var(--text);margin-top:3rem;margin-bottom:1.25rem;">Collaborators</h3>
+
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar">LJ</div>
+      <div class="team-name"><a href="https://scholar.google.com/citations?user=Q6XB27gAAAAJ" target="_blank">Lie Ju</a></div>
+      <div class="team-role">Postdoctoral Researcher</div>
+      <div class="team-role" style="font-size:0.7rem;margin-top:0.25rem;">UCL &amp; Moorfields Eye Hospital</div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-avatar">PK</div>
+      <div class="team-name"><a href="https://scholar.google.com/citations?user=Q0gUrcIAAAAJ" target="_blank">Pearse A. Keane</a></div>
+      <div class="team-role">Professor</div>
+      <div class="team-role" style="font-size:0.7rem;margin-top:0.25rem;">UCL &amp; Moorfields Eye Hospital</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<section id="about">
+  <div class="section-label">About</div>
+  <h2>About</h2>
+
+  <div class="about-content">
+    <p><strong>AIM for Ophthalmology</strong> is a research group within the <a href="https://www.monash.edu/it/aimh-lab" target="_blank">AIM for Health Lab</a> at Monash University, with active collaboration at UCL Institute of Ophthalmology and the NIHR Biomedical Research Centre at Moorfields Eye Hospital. Our research focuses on building AI systems for ophthalmic imaging, spanning three interconnected directions: foundation models for robust retinal disease recognition, oculomics that leverages retinal imaging to predict systemic diseases, and multi-agent architectures for clinical ophthalmology decision support.</p>
+
+    <p>The <a href="https://www.monash.edu/it/aimh-lab" target="_blank">AIM for Health Lab</a> (Augmented Intelligence and Multimodal Analytics for Health) is founded and directed by <a href="https://research.monash.edu/en/persons/zongyuan-ge/" target="_blank">A/Prof. Zongyuan Ge</a>. The lab spans expertise in health AI translation, privacy-preserving AI, federated learning, and multimodal data analysis, with deep connections to first-tier healthcare providers and industry partners. Research from the lab has been published in leading venues including <em>Nature Medicine</em>, <em>Nature Nanotechnology</em>, <em>Science Advances</em>, <em>The Lancet Digital Health</em>, and top AI conferences such as NeurIPS, CVPR, and MICCAI.</p>
+
+    <p>We are always looking for passionate PhD students, postdocs, and visiting scholars. Feel free to reach out via <a href="mailto:Zongyuan.Ge@monash.edu">Zongyuan.Ge@monash.edu</a>.</p>
+
+    <div class="affiliations">
+      <span class="affiliation">Monash University</span>
+      <span class="affiliation">AIM for Health Lab</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="footer-links">
+    <a href="mailto:Zongyuan.Ge@monash.edu">Email</a>
+    <a href="https://github.com/AIM-Ophthalmology" target="_blank">GitHub</a>
+    <a href="https://www.monash.edu/it/aimh-lab" target="_blank">AIM Lab</a>
+    <a href="https://research.monash.edu/en/persons/zongyuan-ge/" target="_blank">Zongyuan Ge</a>
+  </div>
+  <p>AIM for Ophthalmology &copy; 2026 · <a href="https://www.monash.edu/it/aimh-lab" style="color:var(--text-dim);text-decoration:none;">AIM Lab</a> · Monash University &amp; UCL</p>
+</footer>
+
+<!-- ═══════════ SCRIPT ═══════════ -->
+<script>
+  // Category filtering
+  const tabs = document.querySelectorAll('.category-tab');
+  const cards = document.querySelectorAll('.paper-card');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const cat = tab.dataset.cat;
+      cards.forEach(card => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.dataset.hidden = 'false';
+          card.style.display = '';
+        } else {
+          card.dataset.hidden = 'true';
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Simple scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.paper-card, .team-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
